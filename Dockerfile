@@ -8,7 +8,7 @@ LABEL org.opencontainers.image.source="https://github.com/openpak/wfc-dls"
 RUN apk add --no-cache ca-certificates && addgroup -S app && adduser -S -G app app
 WORKDIR /app
 COPY --from=build /out/wwfc /usr/local/bin/wwfc
-COPY --chown=app:app config.template.xml entrypoint.sh game_list.tsv motd.txt ./
+COPY --chown=app:app config.template.xml entrypoint.sh motd.txt ./
 COPY --chown=app:app dlc ./dlc
 RUN chmod +x entrypoint.sh && mkdir -p /app/logs /app/state && chown -R app:app /app
 USER app
